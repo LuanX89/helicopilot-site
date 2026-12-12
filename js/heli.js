@@ -4243,9 +4243,10 @@ void main(){
   gBlue = mix(vec3(.075,.30,.41), vec3(.135,.49,.64), smoothstep(.06,.55,t)); gBlue = mix(gBlue, vec3(.20,.64,.76), smoothstep(.62,1.,t)*.75); gBlue *= 1.+gr*1.5;
   vec3 col = gBlue; float wob = (grain(c.xy*.55+c.z)+grain(c.zy*.35))*3.2;
   // arte lateral onde a superf\xEDcie olha para o lado
-  float pil = p.x-(1730.+(p.y-375.)*.42), sw = smoothstep(.30,.52,abs(n.z));
+  // corte = meio da coluna azul entre a linha da porta e a moldura do para-brisa na arte lateral
+  float pil = p.x-(1730.+(p.y-375.)*.42), corte = p.x-(1721.+(p.y-395.)*.58), sw = smoothstep(.30,.52,abs(n.z));
   if(c.x<110.||body<.5) sw = 1.;
-  if(body>.5){ float roofw = smoothstep(1474.,1486.,p.x)*(1.-smoothstep(374.,384.,p.y)), cowlw = step(1096.,p.x)*step(p.x,1480.)*(1.-smoothstep(296.,312.,p.y)); sw *= (1.-roofw)*(1.-cowlw)*(1.-step(0.,pil)); }
+  if(body>.5){ float roofw = smoothstep(1474.,1486.,p.x)*(1.-smoothstep(374.,384.,p.y)), cowlw = step(1096.,p.x)*step(p.x,1480.)*(1.-smoothstep(296.,312.,p.y)); sw *= (1.-roofw)*(1.-cowlw)*smoothstep(2.,-2.,corte); }
   vec3 side = at(vec2(clamp(c.x,2.,1996.), clamp(c.y-215.,2.,417.)+(n.z<0.?420.:0.)));
   float under = smoothstep(.25,-.35,n.y); side *= mix(1.,.80,under*.8)*(.93+.12*smoothstep(.3,.8,t));
   col = mix(col, side, sw);
