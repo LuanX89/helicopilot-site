@@ -1,0 +1,6 @@
+Componentes de terceiros guardados neste site:
+
+- three.js 0.186 (js/heli.js): MIT, three.js-MIT.txt
+- Montserrat 8.000 (fonts/Montserrat-*.woff2): SIL Open Font License 1.1, Montserrat-OFL.txt
+
+As imagens, o modelo 3D do helicóptero e os textos do HeliCopilot não fazem parte dessas licenças: ver direitos-autorais.html.
