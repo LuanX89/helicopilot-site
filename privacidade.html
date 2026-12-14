@@ -33,7 +33,7 @@
 <div class="doc"><nav class="toc" aria-label="Idioma / Language"><ul><li><a href="#pt" lang="pt-BR">Português</a></li><li><a href="#en" lang="en">English</a></li><li><a href="suporte.html#excluir-conta">Excluir a conta</a></li></ul></nav><div class="prose">
 <section id="pt" lang="pt-BR">
 <h2>Política de Privacidade — HeliCopilot</h2>
-<p class="meta">Última atualização: 26 de novembro de 2026 (versão 1.1.1)</p>
+<p class="meta">Última atualização: 12 de dezembro de 2026 (versão 1.1.1)</p>
 <p>O HeliCopilot é um aplicativo de checklist para pilotos do helicóptero AS350 (H125 / B3e). Ele lê cada passo em voz alta, registra o andamento do checklist e gera o relatório do voo para o operador. Esta política explica quais dados o app usa, para quê e como pedir a exclusão.</p>
 <h3>1. Quem somos</h3>
 <p>O aplicativo é uma obra conjunta de Guerrante and team, Helisul e GL Produções ("nós"). Contato para qualquer assunto de privacidade: <a href="mailto:luanxourives@gmail.com">luanxourives@gmail.com</a>.</p>
@@ -47,18 +47,19 @@
 <h3>3. Dados que o app usa</h3>
 <ul>
 <li><strong>Nome, código ANAC e e-mail do piloto.</strong> Cadastrados pelo operador. O e-mail só é usado para enviar o código de 6 números do primeiro acesso e o aviso de troca de PIN.</li>
-<li><strong>PIN.</strong> Nunca sai do aparelho. O app envia só um resumo criptográfico (PBKDF2 com sal), do qual não é possível recuperar o PIN.</li>
+<li><strong>PIN.</strong> Nunca sai do aparelho. O app envia só um resumo criptográfico (PBKDF2 com sal), nunca o PIN. Um PIN tem só 6 números: quem tivesse acesso ao resumo poderia descobri-lo testando as combinações. Por isso o resumo fica só no nosso cadastro e nos aparelhos em que o piloto entra. Não use aqui um PIN de banco ou de outro serviço.</li>
 <li><strong>Identificador do aparelho.</strong> Uma chave criada no primeiro acesso, para saber em quais iPads cada piloto pode entrar sem internet.</li>
-<li><strong>Relatório do voo.</strong> Matrícula da aeronave, data e horários de cada fase, itens marcados NOT OK, tipo de partida, procedimentos de emergência abertos, observações e assinatura (nome, local digitado e data). É salvo no aparelho (PDF e TXT) e enviado ao operador como registro do voo.</li>
+<li><strong>Relatório do voo.</strong> Matrícula da aeronave, data e horários de cada fase, procedimentos de emergência abertos e o tempo em cada um, observações e assinatura (nome, local digitado e data). Existem duas versões. A <strong>resumida</strong> (horários, emergências, observações e assinatura) é a que aparece no app e vai para o operador. A <strong>completa</strong> tem também os itens marcados NOT OK, as etapas incompletas, o tipo de partida e os avisos, e é guardada para consulta do administrador. As duas ficam salvas no aparelho (PDF e TXT).</li>
 <li><strong>Voz (modo HANDS FREE, opcional).</strong> O app pede o microfone e o reconhecimento de fala do iOS só quando você liga o HANDS FREE. O reconhecimento é feito no aparelho; o áudio não é gravado nem enviado.</li>
-<li><strong>Andamento do checklist e preferências.</strong> Ficam só no aparelho.</li>
+<li><strong>Andamento do checklist e preferências.</strong> Ficam só no aparelho, para você continuar de onde parou se o app fechar.</li>
+<li><strong>Erros do app.</strong> Os últimos 10 erros técnicos (data, mensagem e trecho do código) ficam no aparelho e vão no fim do próximo relatório completo, para corrigirmos o app.</li>
 </ul>
 <p>O app não usa a sua localização (o "local" da assinatura é um texto que você digita), contatos, fotos, câmera, nem o identificador de publicidade.</p>
 <h3>4. Onde os dados ficam e com quem são compartilhados</h3>
 <ul>
 <li><strong>Cadastro de pilotos e aeronaves:</strong> numa planilha Google mantida por nós, acessada pelo app por um serviço Google Apps Script, com conexão criptografada (HTTPS).</li>
-<li><strong>Relatórios do voo:</strong> entregues ao operador (Helisul), no Google Drive dele, como registro do voo. Podemos guardar uma cópia para conferir que o envio chegou.</li>
-<li><strong>Google:</strong> é o provedor de nuvem da planilha, do serviço e do Drive, e trata os dados em nosso nome. O app também pode baixar fontes tipográficas do Google Fonts; nessa hora o Google recebe o endereço IP do aparelho.</li>
+<li><strong>Relatórios do voo:</strong> entregues ao operador (Helisul), no Google Drive dele, como registro do voo. O operador recebe a versão resumida. A versão completa fica no nosso Google Drive, e só o administrador do app tem acesso.</li>
+<li><strong>Google:</strong> é o provedor de nuvem da planilha, do serviço e do Drive, e trata os dados em nosso nome.</li>
 <li><strong>Apple:</strong> a síntese de voz e o reconhecimento de fala são do iOS e rodam no aparelho.</li>
 <li><strong>No aparelho:</strong> os dados do login ficam no armazenamento seguro do iOS (Keychain), só neste aparelho; os relatórios ficam na pasta do app.</li>
 </ul>
@@ -67,7 +68,8 @@
 <ul>
 <li>Cadastro: enquanto o piloto estiver ativo no operador ou até pedir a exclusão.</li>
 <li>Relatórios entregues ao operador: pelo prazo em que o operador guarda os registros de voo, conforme as regras dele e da aviação civil.</li>
-<li>No aparelho: até você apagar o relatório na tela SAVED REPORTS, reiniciar o checklist ou desinstalar o app.</li>
+<li>No aparelho, relatórios e andamento do checklist: até você apagar o relatório na tela SAVED REPORTS, começar um novo checklist ou desinstalar o app.</li>
+<li>No aparelho, dados do login (Keychain): o iOS pode mantê-los mesmo depois de desinstalar o app. Eles saem quando o aparelho é apagado (Ajustes › Geral › Transferir ou Redefinir). Se você pedir a exclusão da conta, o aparelho deixa de aceitar o seu login na próxima vez que o app abrir com internet.</li>
 </ul>
 <h3>6. Seus direitos e a exclusão da conta</h3>
 <p>Pela Lei Geral de Proteção de Dados (LGPD, Lei nº 13.709/2018) você pode pedir acesso, correção ou exclusão dos seus dados.</p>
@@ -84,7 +86,7 @@
 </section>
 <section id="en" lang="en">
 <h2>Privacy Policy — HeliCopilot</h2>
-<p class="meta">Last updated: 26 November 2026 (version 1.1.1)</p>
+<p class="meta">Last updated: 12 December 2026 (version 1.1.1)</p>
 <p>HeliCopilot is a checklist app for pilots of the AS350 helicopter (H125 / B3e). It reads each step aloud, keeps track of the checklist and builds the flight report for the operator. This policy explains what data the app uses, why, and how to ask for deletion.</p>
 <h3>1. Who we are</h3>
 <p>The app is a joint work of Guerrante and team, Helisul and GL Produções ("we"). Contact for any privacy matter: <a href="mailto:luanxourives@gmail.com">luanxourives@gmail.com</a>.</p>
@@ -98,18 +100,19 @@
 <h3>3. Data the app uses</h3>
 <ul>
 <li><strong>Pilot name, ANAC code and e-mail.</strong> Registered by the operator. The e-mail is only used to send the 6-digit first-access code and the PIN-changed notice.</li>
-<li><strong>PIN.</strong> Never leaves the device. The app only sends a cryptographic digest (salted PBKDF2), from which the PIN cannot be recovered.</li>
+<li><strong>PIN.</strong> Never leaves the device. The app only sends a cryptographic digest (salted PBKDF2), never the PIN. A PIN has only 6 digits: someone with access to the digest could find it by trying the combinations. That is why the digest is kept only in our register and on the devices where the pilot signs in. Do not use a PIN from your bank or another service here.</li>
 <li><strong>Device identifier.</strong> A key created at first access, so the app knows on which iPads each pilot may sign in without internet.</li>
-<li><strong>Flight report.</strong> Aircraft registration, date and time of each phase, items marked NOT OK, start type, emergency procedures opened, notes and signature (name, typed location and date). It is saved on the device (PDF and TXT) and sent to the operator as the flight record.</li>
+<li><strong>Flight report.</strong> Aircraft registration, date and time of each phase, emergency procedures opened and the time spent in each, notes and signature (name, typed location and date). There are two versions. The <strong>short</strong> one (times, emergencies, notes and signature) is the one shown in the app and sent to the operator. The <strong>full</strong> one also has the items marked NOT OK, incomplete steps, start type and warnings, and is kept for the administrator. Both are saved on the device (PDF and TXT).</li>
 <li><strong>Voice (HANDS FREE mode, optional).</strong> The app asks for the microphone and iOS speech recognition only when you turn HANDS FREE on. Recognition runs on the device; audio is neither recorded nor sent.</li>
-<li><strong>Checklist progress and preferences.</strong> Stay on the device only.</li>
+<li><strong>Checklist progress and preferences.</strong> Stay on the device only, so you can continue where you stopped if the app closes.</li>
+<li><strong>App errors.</strong> The last 10 technical errors (date, message and part of the code) are kept on the device and added to the end of the next full report, so we can fix the app.</li>
 </ul>
 <p>The app does not use your location (the signature "location" is text you type), contacts, photos, camera or the advertising identifier.</p>
 <h3>4. Where data is kept and who it is shared with</h3>
 <ul>
 <li><strong>Pilot and aircraft register:</strong> a Google spreadsheet kept by us, reached by the app through a Google Apps Script service over an encrypted connection (HTTPS).</li>
-<li><strong>Flight reports:</strong> delivered to the operator (Helisul), in its Google Drive, as the flight record. We may keep a copy to check that delivery succeeded.</li>
-<li><strong>Google:</strong> the cloud provider of the spreadsheet, the service and the Drive, processing data on our behalf. The app may also download typefaces from Google Fonts; Google then receives the device's IP address.</li>
+<li><strong>Flight reports:</strong> delivered to the operator (Helisul), in its Google Drive, as the flight record. The operator receives the short version. The full version is kept in our Google Drive, and only the app administrator has access to it.</li>
+<li><strong>Google:</strong> the cloud provider of the spreadsheet, the service and the Drive, processing data on our behalf.</li>
 <li><strong>Apple:</strong> speech synthesis and speech recognition are part of iOS and run on the device.</li>
 <li><strong>On the device:</strong> sign-in data is kept in the iOS secure storage (Keychain), on this device only; reports are kept in the app's folder.</li>
 </ul>
@@ -118,7 +121,8 @@
 <ul>
 <li>Register: while the pilot is active with the operator or until deletion is requested.</li>
 <li>Reports delivered to the operator: for as long as the operator keeps flight records, under its own rules and civil aviation rules.</li>
-<li>On the device: until you delete the report in SAVED REPORTS, reset the checklist or uninstall the app.</li>
+<li>On the device, reports and checklist progress: until you delete the report in SAVED REPORTS, start a new checklist or uninstall the app.</li>
+<li>On the device, sign-in data (Keychain): iOS may keep it even after the app is uninstalled. It is removed when the device is erased (Settings › General › Transfer or Reset). If you ask for account deletion, the device stops accepting your sign-in the next time the app opens with internet.</li>
 </ul>
 <h3>6. Your rights and account deletion</h3>
 <p>Under Brazil's data protection law (LGPD, Law 13,709/2018) you may ask for access to, correction of or deletion of your data.</p>
